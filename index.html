@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Expense Insight – Personal Spending Analytics</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/papaparse@5.4.1/papaparse.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Expense Insight</h1>
+            <p class="subtitle">Personal Spending Analytics</p>
+        </header>
+
+        <div class="upload-section">
+            <div class="upload-box">
+                <input type="file" id="csvFile" accept=".csv" />
+                <label for="csvFile" class="upload-label">
+                    <span class="upload-icon">📁</span>
+                    <span class="upload-text">Upload CSV File</span>
+                </label>
+            </div>
+            <p class="upload-hint">Upload your bank transaction CSV file to analyze spending patterns</p>
+        </div>
+
+        <div id="analyticsSection" class="analytics-section hidden">
+            <div class="analytics-grid">
+                <div class="analytics-card">
+                    <h3>Total Monthly Spend</h3>
+                    <p class="analytics-value" id="totalMonthlySpend">$0.00</p>
+                </div>
+                <div class="analytics-card">
+                    <h3>Category Average</h3>
+                    <p class="analytics-value" id="categoryAverage">$0.00</p>
+                </div>
+                <div class="analytics-card">
+                    <h3>Savings Insight</h3>
+                    <p class="analytics-value" id="savingsInsight">-</p>
+                </div>
+            </div>
+        </div>
+
+        <div id="chartsSection" class="charts-section hidden">
+            <div class="chart-container">
+                <div class="chart-header">
+                    <h2>Category Spending Distribution</h2>
+                    <button id="exportPieChart" class="export-btn">Export PNG</button>
+                </div>
+                <div class="chart-wrapper">
+                    <canvas id="pieChart"></canvas>
+                </div>
+            </div>
+
+            <div class="chart-container">
+                <div class="chart-header">
+                    <h2>Monthly Spending Trend</h2>
+                    <button id="exportLineChart" class="export-btn">Export PNG</button>
+                </div>
+                <div class="chart-wrapper">
+                    <canvas id="lineChart"></canvas>
+                </div>
+            </div>
+        </div>
+
+        <div id="errorMessage" class="error-message hidden"></div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
+
+
